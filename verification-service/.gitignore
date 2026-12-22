@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+__pycache__/
+.venv/
+
+data/verification-history.json
+data/verification-history.json.tmp

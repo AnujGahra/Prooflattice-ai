@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofLattice AI - Admin Login</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="login-page">
+  <div class="brandbar">
+    <div class="brand-symbol" aria-hidden="true">PL</div>
+    <div><div class="t1">ProofLattice</div><div class="t2">Verification workspace</div></div>
+  </div>
+  <main class="login-grid">
+    <section class="hero">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcecff"/></linearGradient><linearGradient id="s" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#0f5fd6"/></linearGradient></defs><rect x="28" y="22" width="150" height="190" rx="14" fill="url(#g)" stroke="#bcd8fa" stroke-width="4"/><circle cx="70" cy="70" r="16" fill="#3b8ff0"/><path d="M42 112c4-20 44-20 56 0z" fill="#3b8ff0"/><rect x="108" y="54" width="52" height="8" rx="4" fill="#9cc6f7"/><rect x="108" y="74" width="40" height="8" rx="4" fill="#9cc6f7"/><rect x="108" y="94" width="48" height="8" rx="4" fill="#9cc6f7"/><rect x="42" y="132" width="116" height="8" rx="4" fill="#cfe3fb"/><rect x="42" y="150" width="96" height="8" rx="4" fill="#cfe3fb"/><path d="M44 190c14-18 24 6 36-8s20-10 34 0" stroke="#2b7de0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M170 100l46 14v38c0 34-22 56-46 66-24-10-46-32-46-66v-38z" transform="translate(-6 -2) scale(.95)" fill="url(#s)" stroke="#fff" stroke-width="5"/><path d="M148 150l16 16 30-34" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>ProofLattice <span>AI</span></h1>
+      <p>Intelligent Document Verification</p>
+      <div class="bar"></div>
+    </section>
+    <section class="card">
+      <h2>Admin Login</h2>
+      <p class="sub">Sign in to ProofLattice Console</p>
+      <form id="f" autocomplete="on">
+        <label class="fld" for="email">Email Address</label>
+        <input class="inp" id="email" type="email" placeholder="Enter your email address" required autocomplete="username">
+        <label class="fld" for="pw">Password</label>
+        <input class="inp" id="pw" type="password" placeholder="Enter your password" required autocomplete="current-password">
+        <div id="msg" class="err hidden" role="alert" aria-live="polite"></div>
+        <button class="btn block" style="margin-top:20px;padding:13px" id="go">Log In &rarr;</button>
+      </form>
+    </section>
+  </main>
+<script>
+if (sessionStorage.getItem('prooflattice_token')) location.replace('admin.html');
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg'); msg.classList.add('hidden');
+  const go = document.getElementById('go'); go.disabled = true;
+  try {
+    const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: document.getElementById('email').value, password: document.getElementById('pw').value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.token) throw new Error(d.error || 'Unable to sign in. Please try again.');
+    sessionStorage.setItem('prooflattice_token', d.token);
+    sessionStorage.setItem('prooflattice_email', d.email);
+    location.replace('admin.html');
+  } catch (err) { msg.textContent = err instanceof TypeError ? 'Unable to connect to the verification service. Please try again.' : err.message; msg.classList.remove('hidden'); go.disabled = false; }
+});
+</script>
+</body>
+</html>

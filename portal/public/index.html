@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123a6b">
+  <meta name="description" content="ProofLattice Portal participant registration and document verification portal.">
+  <title>ProofLattice Portal | Participant Registration</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="topstrip"></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ProofLattice Portal home">
+        <span class="brand-symbol" aria-hidden="true">PL</span><span class="brand-text"><strong>ProofLattice Portal</strong><small>Participant Registration &amp; Document Verification</small></span>
+      </a>
+      <div class="header-actions"><button type="button" class="btn history-btn" id="historyBtn">↻ History</button></div>
+    </div>
+  </header>
+  <div class="titlebar"><div class="wrap"><h1>Participant Registration</h1><span>Application form</span></div></div>
+
+  <main class="wrap main" id="main">
+    <div id="formView" class="layout">
+      <aside class="side">
+        <nav class="card nav-card">
+          <ol class="stepper" aria-label="Registration steps">
+            <li class="active" data-step="1"><span>1</span><b>Personal details</b></li>
+            <li data-step="2"><span>2</span><b>Academic details</b></li>
+            <li data-step="3"><span>3</span><b>Documents</b></li>
+            <li data-step="4"><span>4</span><b>Declaration</b></li>
+          </ol>
+        </nav>
+        <section class="card check-card">
+          <h3>Matched with your documents</h3>
+          <dl><div><dt>Name</dt><dd>Identity document and certificate</dd></div><div><dt>Date of birth</dt><dd>Identity document</dd></div><div><dt>College / institute</dt><dd>Degree certificate</dd></div><div><dt>Domain / branch</dt><dd>Degree certificate</dd></div></dl>
+          <p>Enter these exactly as printed on the documents.</p>
+        </section>
+      </aside>
+      <form id="registrationForm" class="form" enctype="multipart/form-data" novalidate>
+        <section class="card block" data-block="1">
+          <div class="block-head"><span class="num">1</span><div><h2>Personal details</h2><p>As on your official identity document</p></div></div>
+          <div class="block-body">
+          <div class="grid">
+            <div class="field span-2">
+              <label for="full_name">Full name <i>*</i></label>
+              <input id="full_name" name="full_name" maxlength="200" autocomplete="name" placeholder="As printed on your identity document" required>
+            </div>
+            <div class="field">
+              <label for="date_of_birth">Date of birth <i>*</i></label>
+              <input id="date_of_birth" name="date_of_birth" type="date" min="1930-01-01" autocomplete="bday" required>
+              <small>Must match your identity document.</small>
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile number <i>*</i></label>
+              <input id="mobile" name="mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="98765 43210" required>
+            </div>
+            <div class="field span-2">
+              <label for="email">Email address <i>*</i></label>
+              <input id="email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category"><option value="">Select</option><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option><option>Others</option></select>
+            </div>
+            <div class="field">
+              <label for="id_type">Identity document type</label>
+              <select id="id_type" name="id_type"><option value="">Select</option><option>Aadhaar Card</option><option>PAN Card</option><option>Passport</option><option>Voter ID</option><option>Driving Licence</option><option>Other government ID</option></select>
+            </div>
+          </div>
+          </div>
+        </section>
+        <section class="card block" data-block="2">
+          <div class="block-head"><span class="num">2</span><div><h2>Academic details</h2><p>As on your degree certificate</p></div></div>
+          <div class="block-body">
+          <div class="grid">
+            <div class="field span-3">
+              <label for="college_name">College / institute name <i>*</i></label>
+              <input id="college_name" name="college_name" maxlength="300" placeholder="Full official name, as on your certificate" required>
+            </div>
+            <div class="field span-2">
+              <label for="domain">Domain / branch <i>*</i></label>
+              <input id="domain" name="domain" maxlength="160" list="domainList" autocomplete="off" placeholder="Select or type your branch" required>
+              <small>As printed on your degree certificate.</small>
+            </div>
+            <div class="field">
+              <label for="qualification">Qualification</label>
+              <input id="qualification" name="qualification" maxlength="120" placeholder="e.g. B.Tech, MCA">
+            </div>
+            <div class="field span-2">
+              <label for="university_name">University name</label>
+              <input id="university_name" name="university_name" maxlength="300" placeholder="If applicable">
+            </div>
+            <div class="field">
+              <label for="designation">Current designation</label>
+              <input id="designation" name="designation" maxlength="160" placeholder="e.g. Student, Faculty">
+            </div>
+          </div>
+          <datalist id="domainList"><option value="Computer Science and Engineering"></option><option value="Information Technology"></option><option value="Electronics and Communication Engineering"></option><option value="Electrical Engineering"></option><option value="Electrical and Electronics Engineering"></option><option value="Mechanical Engineering"></option><option value="Civil Engineering"></option><option value="Artificial Intelligence and Machine Learning"></option><option value="Data Science"></option><option value="Computer Applications"></option></datalist>
+          </div>
+        </section>
+        <section class="card block" data-block="3">
+          <div class="block-head"><span class="num">3</span><div><h2>Upload documents</h2><p>Identity proof and degree certificate</p></div></div>
+          <div class="block-body">
+          <div class="uploads">
+            <div class="upload" data-upload="identity_document">
+              <input id="identity_document" name="identity_document" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" required>
+              <label class="upload-empty" for="identity_document">
+                <span class="up-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg></span>
+                <strong>Identity document <i>*</i></strong>
+                <span>Aadhaar, PAN, passport or other government ID</span>
+                <span class="up-btn">Choose file</span>
+                <small>or drag and drop here</small>
+              </label>
+              <div class="upload-done" hidden>
+                <span class="file-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4"/></svg></span>
+                <div class="file-meta"><strong class="file-name"></strong><small class="file-size"></small></div>
+                <button type="button" class="link-btn" data-remove>Remove</button>
+              </div>
+            </div>
+            <div class="upload" data-upload="degree_certificate">
+              <input id="degree_certificate" name="degree_certificate" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" required>
+              <label class="upload-empty" for="degree_certificate">
+                <span class="up-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg></span>
+                <strong>Degree certificate <i>*</i></strong>
+                <span>Certificate showing your name and institution</span>
+                <span class="up-btn">Choose file</span>
+                <small>or drag and drop here</small>
+              </label>
+              <div class="upload-done" hidden>
+                <span class="file-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4"/></svg></span>
+                <div class="file-meta"><strong class="file-name"></strong><small class="file-size"></small></div>
+                <button type="button" class="link-btn" data-remove>Remove</button>
+              </div>
+            </div>
+          </div>
+          <p class="notice">Upload clear, uncropped copies (PDF, JPG, PNG or WEBP, up to 10 MB each). Password-protected PDFs cannot be processed.</p>
+          </div>
+        </section>
+        <section class="card block" data-block="4">
+          <div class="block-head"><span class="num">4</span><div><h2>Declaration</h2><p>Review your entries before submitting</p></div></div>
+          <div class="block-body">
+          <label class="consent"><input type="checkbox" id="consent" required><span>I confirm that the information provided is accurate and that I am authorised to submit these documents. I consent to their processing for registration and document verification.</span></label>
+          <div id="formError" class="form-error" role="alert" hidden></div>
+          <div class="submit-row"><p class="submit-note">Fields marked <i>*</i> are mandatory.</p><button class="submit-btn" id="submitBtn" type="submit"><span class="label">Submit registration</span><span class="spinner" aria-hidden="true"></span></button></div>
+          </div>
+        </section>
+      </form>
+    </div>
+
+    <section id="resultView" class="result" hidden aria-live="polite"></section>
+    <section id="historyView" class="history-view" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>&copy; <span id="year"></span> ProofLattice</span><span>Document verification and participant registration</span></div>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

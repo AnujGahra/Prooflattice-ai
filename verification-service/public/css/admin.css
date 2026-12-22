@@ -1,0 +1,33 @@
+/* Admin panel only */
+body.admin{--ink:#152238;--muted:#5b6b85;--line:#dfe5ee;--shadow:none;background:#f5f7fa;font-size:14px}
+.admin .side{background:#142d49}
+.admin .nav a.active{background:rgba(255,255,255,.12);border-radius:6px}
+.admin .topbar{border-bottom:1px solid var(--line);box-shadow:none}
+.admin .btn{border-radius:7px;padding:8px 16px}
+.admin .btn.sm{padding:5px 12px}
+.admin .page-head h2{margin:0;font-size:22px}
+.admin .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.admin .stat{text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid #1566d6;border-radius:8px;padding:12px 16px;color:var(--muted);cursor:pointer}
+.admin .stat b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.admin .stat.s-VALID{border-left-color:#0b6b3a}
+.admin .stat.s-MANUAL_REVIEW{border-left-color:#b87400}
+.admin .stat.s-INVALID{border-left-color:#a11d1d}
+.admin .stat[aria-pressed=true]{background:#eaf2fd;border-color:#1566d6}
+.admin .review-toolbar{margin:0 0 12px}
+.admin .review-toolbar .inp{max-width:380px}
+.admin .review-table{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none;overflow:hidden}
+.admin .tbl-wrap{overflow-x:auto}
+.admin th{background:#f0f3f8;color:var(--muted);font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0}
+.admin td{vertical-align:top;border-bottom:1px solid var(--line)}
+.admin tbody tr:hover{background:#f8faff}
+.admin .modal,.admin .extract-card{border-radius:10px}
+.admin :focus-visible{outline:2px solid #1566d6;outline-offset:2px}
+.admin .app{grid-template-columns:232px minmax(0,1fr)}
+.admin .nav a,.admin .nav a.active{color:#fff;font-weight:600;border-left:3px solid #7fb4f5;border-radius:4px}
+.admin .logo svg{width:46px;height:46px}
+.admin .signout-btn{border-radius:7px;padding:10px 12px;background:transparent}
+.admin .signout-arrow,.admin .signout-icon{display:none}
+.admin .signout-btn{justify-content:center;width:100%}
+@media(max-width:900px){.admin .app{grid-template-columns:1fr}}
+
+.admin .stat[aria-pressed=true]{background:#eaf2fd}

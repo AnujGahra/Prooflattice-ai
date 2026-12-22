@@ -1,0 +1,16 @@
+# Never commit credentials or local data
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+portal/uploads/*
+!portal/uploads/.gitkeep
+verification-service/data/*
+!verification-service/data/.gitkeep
+!.env.docker.example
